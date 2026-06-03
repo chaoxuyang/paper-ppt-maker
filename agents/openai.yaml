@@ -1,0 +1,4 @@
+display_name: Paper PPT Maker
+short_description: Turn research papers into traceable PowerPoint decks using a template-inspired style.
+default_prompt: Create a presentation from this paper PDF using my PPT template style. Include speaker notes and cite sources in the notes.
+

@@ -1,0 +1,16 @@
+{
+  "name": "paper-ppt-maker-skill-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check scripts/extract_pdf.mjs && node --check scripts/analyze_template.mjs && node --check scripts/crop_figures.mjs && node --check scripts/build_pptx.mjs && node --check scripts/validate_pptx.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "fast-xml-parser": "^4.5.1",
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^5.4.394",
+    "pptxgenjs": "^4.0.1"
+  }
+}

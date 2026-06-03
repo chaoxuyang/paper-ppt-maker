@@ -1,0 +1,33 @@
+{
+  "slideSize": "wide",
+  "fonts": {
+    "title": "Microsoft YaHei",
+    "body": "Microsoft YaHei",
+    "mono": "Consolas"
+  },
+  "colors": {
+    "primary": "#0B3A66",
+    "accent": "#1C7293",
+    "background": "#FFFFFF",
+    "text": "#1F2937",
+    "muted": "#5B6675",
+    "dark": "#172033",
+    "light": "#F3F6F8"
+  },
+  "layouts": [
+    "cover",
+    "toc",
+    "section-divider",
+    "problem",
+    "method-overview",
+    "two-column",
+    "figure-focus",
+    "table-focus",
+    "comparison",
+    "ablation",
+    "parameter-analysis",
+    "summary",
+    "closing"
+  ]
+}
+
