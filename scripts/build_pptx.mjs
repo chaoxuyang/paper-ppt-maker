@@ -62,8 +62,9 @@ function addTitle(slide, text, dark = false) {
 
 function addBullets(slide, bullets, x, y, w, h, dark = false) {
   if (!bullets?.length) return;
+  const normalized = bullets.map((text) => String(text).replace(/\s+/g, " ").replace(/\s+([，。；：,.!?;:])/g, "$1"));
   slide.addText(
-    bullets.map((text) => ({ text, options: { bullet: { indent: 14 }, hanging: 4, breakLine: true } })),
+    normalized.map((text) => ({ text, options: { bullet: { indent: 14 }, hanging: 4, breakLine: true } })),
     { x, y, w, h, fontFace: font, fontSize: 15, color: dark ? "FFFFFF" : color("text"), fit: "shrink", valign: "mid", paraSpaceAfterPt: 7, margin: 0.04 }
   );
 }
@@ -101,20 +102,25 @@ for (const spec of specs.slides) {
     addBullets(slide, spec.bullets, 0.9, 1.55, W - 1.8, 3.8, true);
   } else if (layout === "figure-focus" || layout === "method-overview" || layout === "parameter-analysis") {
     addTitle(slide, spec.headline);
-    addFigure(slide, spec, 0.85, 1.25, W - 1.7, 4.85);
-    addBullets(slide, spec.bullets, 0.9, 6.12, W - 1.8, 0.72);
+    addFigure(slide, spec, 0.85, 1.25, W - 1.7, 4.55);
+    addBullets(slide, spec.bullets, 0.9, 5.95, W - 1.8, 0.92);
     addFooter(slide, spec.slide);
   } else if (layout === "table-focus" || layout === "ablation") {
     addTitle(slide, spec.headline);
-    addFigure(slide, spec, 0.85, 1.25, W - 1.7, 3.65);
-    addMetrics(slide, spec.metrics, 0.85, 5.15, W - 1.7);
-    addBullets(slide, spec.bullets, 0.85, 6.05, W - 1.7, 0.75);
+    addFigure(slide, spec, 0.85, 1.25, W - 1.7, 3.1);
+    addMetrics(slide, spec.metrics, 0.85, 4.75, W - 1.7);
+    addBullets(slide, spec.bullets, 0.85, 5.82, W - 1.7, 0.95);
     addFooter(slide, spec.slide);
   } else {
     addTitle(slide, spec.headline);
-    addBullets(slide, spec.bullets, 0.85, 1.35, 5.6, 4.5);
-    addMetrics(slide, spec.metrics, 0.85, 5.75, 5.6);
-    addFigure(slide, spec, 6.9, 1.25, W - 7.55, 5.5);
+    if (spec.figure) {
+      addBullets(slide, spec.bullets, 0.85, 1.35, 5.6, 4.5);
+      addMetrics(slide, spec.metrics, 0.85, 5.75, 5.6);
+      addFigure(slide, spec, 6.9, 1.25, W - 7.55, 5.5);
+    } else {
+      addBullets(slide, spec.bullets, 0.95, 1.45, W - 1.9, 3.7);
+      addMetrics(slide, spec.metrics, 1.2, 5.45, W - 2.4);
+    }
     addFooter(slide, spec.slide);
   }
   addNotes(slide, spec);

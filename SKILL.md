@@ -41,6 +41,7 @@ project/
 - Put provenance in speaker notes and `source_map`; keep slide surfaces clean.
 - Use assertion headlines, not topic labels.
 - Keep each content slide to 3-4 bullets unless the chosen layout explicitly supports a table.
+- Except cover, section divider, and closing slides, prefer using paper evidence visuals: extracted figures, cropped tables, result charts, dataset images, or metric cards. Avoid large pure-text empty slides when paper visuals are available.
 - If the template cannot be analyzed, use `assets/templates/default-theme.json` and state that fallback.
 
 ## References
@@ -49,4 +50,3 @@ project/
 - Visual and layout rules: `references/visual_rules.md`
 - Provenance rules: `references/provenance_rules.md`
 - Slide spec schema: `references/slide_spec_schema.md`
-

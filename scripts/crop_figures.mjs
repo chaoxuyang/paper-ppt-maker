@@ -28,7 +28,7 @@ for (const crop of specs.crops || specs) {
   ctx.drawImage(image, crop.x, crop.y, crop.w, crop.h, 0, 0, crop.w, crop.h);
   const outRel = crop.output.startsWith("assets/") ? crop.output : `assets/figures/${crop.output}`;
   fs.writeFileSync(path.join(root, outRel), canvas.toBuffer("image/png"));
-  manifest.figures.push({
+  const record = {
     id: crop.id || path.basename(outRel, path.extname(outRel)),
     file: outRel.replaceAll("\\", "/"),
     paper: crop.paper || "P1",
@@ -36,9 +36,10 @@ for (const crop of specs.crops || specs) {
     caption: crop.caption || "",
     type: crop.type || "figure",
     source: crop.source || `Paper 1, Page ${crop.page}`
-  });
+  };
+  manifest.figures = (manifest.figures || []).filter((item) => item.id !== record.id && item.file !== record.file);
+  manifest.figures.push(record);
 }
 
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), "utf8");
 console.log(`Wrote ${manifest.figures.length} figure records to ${manifestPath}`);
-

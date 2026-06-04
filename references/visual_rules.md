@@ -34,7 +34,7 @@ Use these layout names in `slide_specs.json`:
 
 - Headline: one assertion, ideally under 90 characters.
 - Bullets: 3-4 items, each under 45 Chinese characters or 16 English words.
+- Evidence: content slides should normally include at least one paper visual or metric block. Use pure-text slides only for agenda, section dividers, or explicit user requests.
 - Figures: use `contain` unless visual evidence needs close inspection; avoid stretching.
 - Tables: show only the rows/columns needed for the slide claim.
 - Colors: stay within template profile colors plus white/light gray.
-
